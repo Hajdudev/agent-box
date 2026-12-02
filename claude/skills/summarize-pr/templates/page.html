@@ -1,0 +1,306 @@
+<title>{{PR title}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+	/* Layout: one reading column; prose stops near 68ch, diffs use the full column width. */
+	:root {
+		--bg: #f6f7f9;
+		--surface: #ffffff;
+		--ink: #1b2029;
+		--muted: #5c6574;
+		--rule: #dde2ea;
+		--accent: #2d5bd0;
+		--accent-soft: #eaeffb;
+		--add: #1b7c45;
+		--add-bg: #e2f3e8;
+		--del: #b12e2e;
+		--del-bg: #fbe6e5;
+		--mod: #9a5b00;
+		--code-bg: #edf0f4;
+		--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+		--font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+		--font-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			--bg: #12151b;
+			--surface: #1a1e26;
+			--ink: #e3e7ee;
+			--muted: #9ba4b3;
+			--rule: #2b313c;
+			--accent: #86a3f2;
+			--accent-soft: #1d2740;
+			--add: #63c98f;
+			--add-bg: #16301f;
+			--del: #f08481;
+			--del-bg: #3a1b1c;
+			--mod: #e3a752;
+			--code-bg: #222731;
+			color-scheme: dark;
+		}
+	}
+	:root[data-theme="dark"] {
+		--bg: #12151b;
+		--surface: #1a1e26;
+		--ink: #e3e7ee;
+		--muted: #9ba4b3;
+		--rule: #2b313c;
+		--accent: #86a3f2;
+		--accent-soft: #1d2740;
+		--add: #63c98f;
+		--add-bg: #16301f;
+		--del: #f08481;
+		--del-bg: #3a1b1c;
+		--mod: #e3a752;
+		--code-bg: #222731;
+		color-scheme: dark;
+	}
+
+	* { box-sizing: border-box; }
+	body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); }
+	a { color: var(--accent); }
+	a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+	main {
+		max-width: 980px;
+		margin: 0 auto;
+		padding-block: 40px 80px;
+		padding-left: max(16px, env(safe-area-inset-left, 0px));
+		padding-right: max(16px, env(safe-area-inset-right, 0px));
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+	header, section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+	h1 { font: 600 clamp(26px, 4vw, 36px)/1.2 var(--font-display); margin: 0; text-wrap: balance; }
+	h2 { font: 600 22px/1.3 var(--font-display); margin: 0; text-wrap: balance; }
+	h3 { margin: 0; }
+	code { font-family: var(--font-code); font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+	dfn[title] { font-style: normal; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+
+	.pr-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+	.pr-link { font-weight: 600; text-decoration: none; }
+	.plus { color: var(--add); font-variant-numeric: tabular-nums; }
+	.minus { color: var(--del); font-variant-numeric: tabular-nums; }
+
+	.prose { max-width: 68ch; display: flex; flex-direction: column; gap: 10px; }
+	.prose p { margin: 0; }
+	.lede { font-size: 17px; }
+	.label, .lede b {
+		font: 600 12px/1 var(--font-body);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	.lede b { margin-right: 8px; }
+	.callout { margin: 0; max-width: 68ch; padding: 12px 16px; border-radius: 8px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 6px; }
+	.callout p { margin: 0; }
+
+	.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+	.toc a { color: var(--muted); text-decoration: none; }
+	.toc a:hover { color: var(--accent); }
+
+	.decision { max-width: 68ch; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+	.decision summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+	.decision summary::-webkit-details-marker { display: none; }
+	.decision summary::after { content: "▸"; margin-left: auto; color: var(--muted); }
+	.decision[open] summary::after { content: "▾"; }
+	.decision-title { font-weight: 500; min-width: 0; }
+	.origin { font-size: 12px; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; }
+	.decision-body { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+	.decision-body p { margin: 0; }
+	.decision-why { color: var(--muted); }
+	.decision-cost { display: flex; flex-direction: column; gap: 4px; }
+
+	figure.diff { margin: 0; min-width: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); overflow: hidden; }
+	.diff-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--rule); font: 13px/1.4 var(--font-code); color: var(--muted); }
+	.diff-path { overflow-wrap: anywhere; min-width: 0; }
+	.diff-head a { text-decoration: none; font-family: var(--font-body); }
+	.diff-body { overflow-x: auto; padding-block: 6px; font: 13px/1.6 var(--font-code); tab-size: 2; }
+	.line { position: relative; padding: 0 14px 0 30px; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.line::before { content: attr(data-mark); position: absolute; left: 12px; font-weight: 600; }
+	.line.add { background: var(--add-bg); }
+	.line.add::before { color: var(--add); }
+	.line.del { background: var(--del-bg); }
+	.line.del::before { color: var(--del); }
+	.line.page-comment { color: var(--muted); font-style: italic; }
+	.line.gap { margin-block: 4px; padding-block: 1px; text-align: center; color: var(--muted); background: var(--code-bg); }
+
+	.thread { border-top: 1px solid var(--rule); padding: 12px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+	.thread-on { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+	.comment { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+	.comment-author { font-size: 13px; font-weight: 600; text-decoration: none; }
+	.comment-body { display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+	.comment-body > * { margin: 0; }
+
+	.test-file { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+	.test-file h3 { font: 500 13px/1.4 var(--font-code); color: var(--muted); overflow-wrap: anywhere; }
+	.test-file ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+	.test-file li { position: relative; padding-left: 22px; }
+	.test-file li::before { position: absolute; left: 2px; font: 600 14px/1.55 var(--font-code); }
+	.test-file li[data-change="added"]::before { content: "+"; color: var(--add); }
+	.test-file li[data-change="modified"]::before { content: "~"; color: var(--mod); }
+	.test-file li[data-change="removed"]::before { content: "−"; color: var(--del); }
+	.test-file li a { color: inherit; text-decoration: none; }
+	.test-file li a:hover { color: var(--accent); }
+</style>
+
+<main data-repo-url="{{https://github.com/<owner>/<repo>}}" data-pr-url="{{PR URL}}" data-head-sha="{{head commit SHA}}">
+	<header>
+		<div class="pr-meta">
+			<a class="pr-link" href="{{PR URL}}" target="_blank" rel="noopener">{{repo}}#{{number}} ↗</a>
+			<span>by {{author login}}</span>
+			<span><span class="plus">+{{additions}}</span> <span class="minus">−{{deletions}}</span></span>
+		</div>
+		<h1>{{PR title}}</h1>
+		<div class="prose">
+			<p class="lede"><b>Before</b>{{what a user or caller saw before}}</p>
+			<p class="lede"><b>Now</b>{{what they see now}}</p>
+			<p class="note">{{motivation, out of scope or a follow-up: one note each}}</p>
+		</div>
+		<aside class="callout">
+			<span class="label">Note</span>
+			<p>{{a [!NOTE] block of the description}}</p>
+		</aside>
+		<details class="decision">
+			<summary>
+				<span class="label">Decision</span>
+				<span class="decision-title">{{the choice, about the whole PR}}</span>
+				<span class="origin">Found by AI</span>
+			</summary>
+			<div class="decision-body">
+				<p class="decision-why">{{the reason}}</p>
+				<p class="decision-cost"><span class="label">Trade-off</span><span>{{the cost}}</span></p>
+			</div>
+		</details>
+	</header>
+
+	<nav class="toc" aria-label="Sections"></nav>
+
+	<section id="{{part-id}}">
+		<h2>{{System part}}</h2>
+		<details class="decision">
+			<summary>
+				<span class="label">Decision</span>
+				<span class="decision-title">{{the choice this part makes}}</span>
+			</summary>
+			<div class="decision-body">
+				<p class="decision-why">{{the reason}}</p>
+				<p class="decision-cost"><span class="label">Trade-off</span><span>{{the cost}}</span></p>
+			</div>
+		</details>
+		<div class="prose">
+			<p class="note">{{the why that the diff cannot show}}</p>
+		</div>
+		<figure class="diff" data-path="{{repo path}}" data-line="{{first changed line at the head commit}}">
+			<script type="text/plain" class="diff">
+{{shortened unified diff}}
+			</script>
+			<div class="thread">
+				<p class="thread-on">On <code>{{the commented line}}</code></p>
+				<div class="comment">
+					<a class="comment-author" href="{{comment URL}}" target="_blank" rel="noopener">{{login}}</a>
+					<div class="comment-body"><p>{{comment as HTML}}</p></div>
+				</div>
+			</div>
+		</figure>
+	</section>
+
+	<section id="tests">
+		<h2>Tests</h2>
+		<div class="test-file" data-path="{{test file path}}">
+			<ul>
+				<li data-change="added" data-line="{{line at the head commit}}">{{test name}}</li>
+			</ul>
+		</div>
+	</section>
+</main>
+
+<script>
+	(() => {
+		const { repoUrl, prUrl, headSha } = document.querySelector("main").dataset;
+		const lineLink = ({ path, line }) => `${repoUrl}/blob/${headSha}/${path}#L${line}`;
+
+		const parseLine = (text) => {
+			if (text.startsWith("@@")) return { kind: "gap", mark: "", code: "⋯" };
+			if (text.startsWith("+")) return { kind: "add", mark: "+", code: text.slice(1) };
+			if (text.startsWith("-")) return { kind: "del", mark: "−", code: text.slice(1) };
+			const code = text.startsWith(" ") ? text.slice(1) : text;
+			if (code.trimStart().startsWith("//!")) {
+				return { kind: "page-comment", mark: "", code: code.replace("//!", "//") };
+			}
+			return { kind: "same", mark: "", code };
+		};
+
+		const withoutBlankEnds = (lines) => {
+			const isFilled = (line) => line.trim() !== "";
+			const first = lines.findIndex(isFilled);
+			if (first === -1) return [];
+			const last = lines.length - 1 - [...lines].reverse().findIndex(isFilled);
+			return lines.slice(first, last + 1);
+		};
+
+		const renderRow = (text) => {
+			const { kind, mark, code } = parseLine(text);
+			const row = document.createElement("div");
+			row.className = `line ${kind}`;
+			row.dataset.mark = mark;
+			row.textContent = code === "" ? " " : code;
+			return row;
+		};
+
+		const renderHead = ({ path, line }) => {
+			const head = document.createElement("div");
+			head.className = "diff-head";
+			const name = document.createElement("span");
+			name.className = "diff-path";
+			name.textContent = path;
+			const link = document.createElement("a");
+			link.href = line ? lineLink({ path, line }) : `${prUrl}/files`;
+			link.target = "_blank";
+			link.rel = "noopener";
+			link.title = "Open on GitHub";
+			link.textContent = "↗";
+			head.append(name, link);
+			return head;
+		};
+
+		document.querySelectorAll("figure.diff").forEach((figure) => {
+			const source = figure.querySelector("script.diff");
+			if (!source) return;
+			const body = document.createElement("div");
+			body.className = "diff-body";
+			body.append(...withoutBlankEnds(source.textContent.split("\n")).map(renderRow));
+			figure.prepend(renderHead(figure.dataset), body);
+		});
+
+		const changeTitles = { added: "Added test", modified: "Changed test", removed: "Removed test" };
+		document.querySelectorAll(".test-file").forEach((file) => {
+			const { path } = file.dataset;
+			const heading = document.createElement("h3");
+			heading.textContent = path;
+			file.prepend(heading);
+			file.querySelectorAll("li[data-change]").forEach((item) => {
+				const { change, line } = item.dataset;
+				item.title = changeTitles[change] ?? "";
+				if (!line) return;
+				const link = document.createElement("a");
+				link.href = lineLink({ path, line });
+				link.target = "_blank";
+				link.rel = "noopener";
+				link.append(...item.childNodes);
+				item.append(link);
+			});
+		});
+
+		const toc = document.querySelector("nav.toc");
+		document.querySelectorAll("section[id] > h2").forEach((heading) => {
+			const link = document.createElement("a");
+			link.href = `#${heading.parentElement.id}`;
+			link.textContent = heading.textContent;
+			toc.append(link);
+		});
+	})();
+</script>
